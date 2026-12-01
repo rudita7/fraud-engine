@@ -1,7 +1,5 @@
 from datetime import datetime, timedelta
 from collections import defaultdict
-
-
 def flag(transactions, n=5, w=10):
     counts = defaultdict(list)
     for account, time in transactions:

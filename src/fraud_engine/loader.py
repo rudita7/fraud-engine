@@ -1,7 +1,13 @@
 from datetime import datetime, timedelta
 import csv
+""""
+Loader function reads and loads information from a csv file of transactions. For every row, it checks for invalid data types and missing values and raises ValueError accordingly
+with specific error messages pointing the user to the specific missing value and line. 
+It also converts each string to its appropriate data type where necessary for a given column.
+If all checks are passed, it returns the updated list of information in the form of a list.
 
-def loader(filename):
+"""
+def loader(filename: str) -> list[dict]: 
     with open(filename, "r") as file1:
         lines = csv.DictReader(file1)
         if lines.fieldnames != ["transaction_id","account_id","counterparty_id","timestamp","amount"]:
