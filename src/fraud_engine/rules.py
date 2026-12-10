@@ -44,6 +44,22 @@ def score(transactions, n=5, w=10):
 
     return output
 
+def risk_gen(output, k=3):
+    sorted_output = dict(sorted(output.items()))
+    sorted_bursts = dict(sorted(sorted_output.items(), key=lambda item:item[1], reverse=True))
+    answer = []
+    n = 0
+    for key, value in sorted_bursts.items():
+        if n == k:
+            break
+        answer.append(key)
+        n += 1
+
+    return answer
+        
+
+
+
 
 
 

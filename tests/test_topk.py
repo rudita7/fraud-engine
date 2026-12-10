@@ -1,5 +1,6 @@
 from datetime import datetime
 from fraud_engine.rules import score
+from fraud_engine.rules import risk_gen
 def test_score_invalid_frame():
     failed_frame = [
     ("ST001", datetime(2026, 8, 8, 10, 0)),    # minute 0
@@ -103,4 +104,34 @@ def test_no_input():
     assert score(transactions, n=5, w=10) == {}
 
 
+def test_no_acc():
+    output = {}
+    assert risk_gen(output, k=3) == []
 
+def test_less_than_k():
+    output = {"ST001": 2, "ST002": 1}
+    assert risk_gen(output, k=3) == ["ST001", "ST002"]
+
+def test_same_count():
+    output = {"ST001": 5, "ST003": 2, "ST002":2, "ST004":1}
+    assert risk_gen(output, k=3) == ["ST001", "ST002", "ST003"]
+    output = {"ST001": 2, "ST002": 2}
+    assert risk_gen(output, k=1) == ["ST001"]
+    
+
+def test_k():
+    output = {"ST001": 5, "ST002": 3, "ST003":2, "ST004":1}
+    k = 0
+    assert risk_gen(output, k) == []
+
+def test_order():
+    output = {"ST001": 5, "ST003": 3, "ST002":3, "ST004":1}
+    assert risk_gen(output, k=3) == ["ST001", "ST002", "ST003"]
+
+def test_count_order():
+    output = {"ST001": 5, "ST003": 3, "ST002":2, "ST004":1}
+    assert risk_gen(output, k=3) == ["ST001", "ST003", "ST002"]
+
+def test_0_bursts():
+    output = {"ST001": 5, "ST002": 3, "ST003":0, "ST004":0}
+    assert risk_gen(output, k=3) == ["ST001", "ST002", "ST003"]
