@@ -20,5 +20,33 @@ def flag(transactions, n=5, w=10):
     return flagged 
 
 
+def score(transactions, n=5, w=10):
+    accounts = defaultdict(list)
+    for account, timestamp in transactions:
+        accounts[account].append(timestamp)
 
+    for account, time in accounts.items():
+        accounts[account] = sorted(time)
+    output = defaultdict(int)
+    for account, time in accounts.items():
+        l = 0
+        output[account] = 0
+        while len(time) > l + n -1:
+            r = l + n - 1
+            gap = time[r] - time[l]
+            if gap <= timedelta(minutes=w):
+                output[account] += 1
+                timestamp = time[l]
+                while l < len(time) and time[l] <= timestamp + timedelta(minutes=w):
+                    l += 1 
+            elif gap > timedelta(minutes=w):
+                l += 1
+
+    return output
+
+
+
+
+    
+    
     
