@@ -7,6 +7,7 @@ It also converts each string to its appropriate data type where necessary for a 
 If all checks are passed, it returns the updated list of information in the form of a list.
 
 """
+
 def loader(filename: str) -> list[dict]: 
     with open(filename, "r") as file1:
         lines = csv.DictReader(file1)

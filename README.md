@@ -1,2 +1,52 @@
 # fraud-engine
+
 The Fraud Engine is a Python tool that reads synthetic bank transactions, flags suspicious accounts, and explains why. It is built in four releases, and each release adds one data-structure technique and one measured result.
+
+**Status:** release 1 of 4 (sliding window, binary search, top-k ranking).
+
+## The problem
+
+An account that suddenly makes many transactions in a short time is a common warning sign of fraud. This tool reads a file of transactions, flags accounts that do this, ranks the riskiest ones, and writes a report a person can read.
+
+All data is synthetic. No real bank, customer or employer data is used anywhere in this repo, including the tests.
+
+## Approach
+
+- **Data.** A seeded generator creates the transactions, so the same seed gives the same file every run. By default it makes 10 accounts, 3 of which are planted to behave like fraud (many transactions a minute or two apart). Each transaction has five fields: transaction id, account id, counterparty id, timestamp and amount.
+- **Loading.** The loader reads the CSV and checks the header, missing values, timestamps and amounts. A bad file gives an error that names the line.
+- **Velocity rule.** An account is flagged if it has at least N = 5 transactions inside a window of W = 10 minutes. Both numbers are parameters. Window edges are inclusive: transactions exactly 10 minutes apart count as inside one window. Each account's timestamps are sorted, then a window slides across them.
+- **Bursts.** The engine counts bursts per account. Once a burst is found, the transactions inside its window are skipped before looking for the next one, so bursts never overlap.
+- **Top risky accounts.** Accounts are ranked by burst count, with ties broken by account id, and the top k (default 3) are kept.
+- **Timestamp lookup.** For one account and one query time, it counts the transactions in the 10 minutes up to that time. It uses two binary searches on the account's sorted timestamps instead of scanning every transaction.
+- **Report.** A CSV with one row per top account: `account_id`, `bursts`, `timestamps` (the start of each burst, separated by `;`) and `total_amount` (the sum of all of that account's transactions).
+
+## How to run
+
+```
+pip install -e .
+pip install pytest
+python -m pytest
+python src/main.py
+```
+
+Running `src/main.py` generates the synthetic transactions, writes them to `transactions.csv`, loads that file, and writes the report to `report` in the current folder.
+
+## Measured result
+
+I timed the engine on a synthetic file of 100,000 transactions: 1,000 accounts with 100 transactions each, made by `generate()` with seed 42. The timer covers loading the CSV, the velocity rule, scoring and ranking the accounts, finding the start time of each burst, and building the report rows. It does not cover generating the data or writing any files.
+
+Over 10 runs, the median time was **1.8 seconds**. The fastest run took 1.4 seconds and the slowest 5.0 seconds. The slowest was the first run after the file was created. The other nine ranged from 1.4 to 2.1 seconds.
+
+Machine: Intel Core i5-8250U (1.60 GHz base), 4 GB of RAM, Windows 11 Pro 26H2, Python 3.14.7. The project folder is inside OneDrive, which may add some noise to the timings.
+
+To repeat the measurement: `python src/make_big_file.py`.
+
+## Limits
+
+- The rules are simple and tuned on synthetic data. There is no claim that this catches real fraud.
+- In the demo, every planted account has exactly one burst, so the ranking among them falls back to account id. Ranking with different burst counts is tested in `tests/test_topk.py`.
+- The timestamp lookup is checked with hand-written tests. A randomised comparison against a plain scan is still to be written.
+
+## Licence
+
+MIT.

@@ -43,6 +43,27 @@ def score(transactions, n=5, w=10):
                 l += 1
 
     return output
+def time_gen(transactions, n=5, w=10):
+    accounts = defaultdict(list)
+    for account, timestamp in transactions:
+        accounts[account].append(timestamp)
+    for account, time in accounts.items():
+        accounts[account] = sorted(time)
+    output = defaultdict(list)
+    for account, time in accounts.items():
+        l = 0
+        while len(time) > l + n -1:
+            r = l + n -1
+            gap = time[r] - time[l]
+            if gap <= timedelta(minutes=w):
+                output[account].append(time[l])
+                timestamp = time[l]
+                while l < len(time) and time[l] <= timestamp + timedelta(minutes=w):
+                    l += 1 
+            elif gap > timedelta(minutes=w):
+                l += 1
+    return output    
+
 
 def risk_gen(output, k=3):
     sorted_output = dict(sorted(output.items()))

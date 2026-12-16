@@ -7,6 +7,7 @@ def generate(seed=42, w=10, readings_per_account=10, n=5, num_accounts=10, num_f
     rng = Random(seed)
     for i in range(1, num_accounts+1):
         account_id.append(f"ST{i:03d}")
+        
     answer_key = set()
     answer_key.update(rng.sample(account_id, num_frauds))
 
