@@ -4,7 +4,12 @@ from fraud_engine.generate import generate
 from fraud_engine.writer import writer
 from fraud_engine.reportbuild import builder, reportwriter
 from fraud_engine.input import build_input
+import json
+from fraud_engine.send_input import send
+from dotenv import load_dotenv
+import sys
 def main():
+    load_dotenv()
     rows, answer_key = generate()
     writer(rows, "transactions.csv")
     transactions = loader("transactions.csv") #list of dicts
@@ -17,8 +22,22 @@ def main():
     alerts = build_input(rows, timestamps)
     print(alerts)
     print(len(alerts))
+    print(json.dumps(alerts[0], default=str))
     information = builder(output, answer, timestamps, loader("transactions.csv"))
     reportwriter(information)
+    failed = 0
+    success = 0
+    if "--send" in sys.argv:
+        for alert in alerts:
+            result = send(alert)
+            if result is None:
+                failed += 1
+                print("The connection request has failed", alert["alert_id"])
+            else:
+                success += 1
+        print("Success: ", success,"Failure: ",failed)
+    else:
+         print("not sending alerts to triage")
 
 
 if __name__ == "__main__":

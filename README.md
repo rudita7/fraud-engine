@@ -29,7 +29,7 @@ python -m pytest
 python src/main.py
 ```
 
-Running `src/main.py` generates the synthetic transactions, writes them to `transactions.csv`, loads that file, and writes the report to `report` in the current folder.
+Running `src/main.py` generates the synthetic transactions, writes them to `transactions.csv`, loads that file, and writes the report to `report.csv` in the current folder.
 
 ## Measured result
 
