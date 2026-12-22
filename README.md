@@ -31,6 +31,26 @@ python src/main.py
 
 Running `src/main.py` generates the synthetic transactions, writes them to `transactions.csv`, loads that file, and writes the report to `report.csv` in the current folder.
 
+## Sending alerts to the triage scenario (optional)
+
+By default `python src/main.py` only writes the report. To also post each alert to the Make triage scenario, run:
+
+```
+python src/main.py --send
+```
+
+This posts one request per alert and each real alert costs Make credits, so leave it off unless you mean it.
+
+The scenario's webhook address is a secret. Put it in a `.env` file in the repo's main folder as `MAKE_WEBHOOK_URL=...`. The file is git-ignored and the address never goes in code, tests or documentation.
+
+For each alert the run ends in one of three outcomes, and the final line shows the count of each:
+
+- **Success:** the scenario answered with a risk label and a reason.
+- **Failed:** the request did not go through. Connection errors are tried up to 3 times with a 10 second wait; an error status such as 404 is not retried.
+- **Unknown:** the request timed out, so it is not known whether the alert arrived. It is never retried, to avoid sending the same alert twice. The run prints its `alert_id` so it can be checked by hand.
+
+All data is synthetic.
+
 ## Measured result
 
 I timed the engine on a synthetic file of 100,000 transactions: 1,000 accounts with 100 transactions each, made by `generate()` with seed 42. The timer covers loading the CSV, the velocity rule, scoring and ranking the accounts, finding the start time of each burst, and building the report rows. It does not cover generating the data or writing any files.

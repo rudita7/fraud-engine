@@ -6,3 +6,4 @@ build-backend = "setuptools.build_meta"
 name = "fraud-engine"
 version = "0.1.0"
 description = "Flags suspicious accounts in synthetic bank transactions"
+dependencies = ["requests", "python-dotenv"]
