@@ -55,6 +55,9 @@ def test_connection_error(monkeypatch):
     def fake_post(*args, **kwargs):
         raise requests.ConnectionError()
     monkeypatch.setattr("requests.post", fake_post)
+    def fake_sleep(*args):
+        pass
+    monkeypatch.setattr("time.sleep", fake_sleep)
     result = send(alert)
     assert result == None
 
@@ -72,4 +75,4 @@ def test_timeout_error(monkeypatch):
         raise requests.exceptions.Timeout
     monkeypatch.setattr("requests.post", fake_post)
     result = send(alert)
-    assert result is None
+    assert result == "unknown"

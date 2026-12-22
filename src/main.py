@@ -27,15 +27,19 @@ def main():
     reportwriter(information)
     failed = 0
     success = 0
+    unknown = 0
     if "--send" in sys.argv:
         for alert in alerts:
             result = send(alert)
             if result is None:
                 failed += 1
                 print("The connection request has failed", alert["alert_id"])
+            elif result == "unknown":
+                unknown += 1
+                print("Unknown (timeout): check whether this arrived", alert["alert_id"])
             else:
                 success += 1
-        print("Success: ", success,"Failure: ",failed)
+        print("Success: ", success,"Failure: ",failed, "Unknown", unknown)
     else:
          print("not sending alerts to triage")
 
