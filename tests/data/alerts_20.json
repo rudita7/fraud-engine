@@ -1,0 +1,22 @@
+[
+  {"alert_id": "A001", "account_id": "ST003", "rule_fired": "velocity", "timestamp": "2026-08-08 09:12:00", "amount": 85000.0, "engine_score": 0.9333},
+  {"alert_id": "A002", "account_id": "ST007", "rule_fired": "velocity", "timestamp": "2026-08-08 09:40:00", "amount": 450.0, "engine_score": 0.0667},
+  {"alert_id": "A003", "account_id": "ST001", "rule_fired": "velocity", "timestamp": "2026-08-08 10:00:00", "amount": 1200.0, "engine_score": 0.1333},
+  {"alert_id": "A004", "account_id": "ST009", "rule_fired": "velocity", "timestamp": "2026-08-08 10:25:00", "amount": 62000.0, "engine_score": 0.1333},
+  {"alert_id": "A005", "account_id": "ST012", "rule_fired": "velocity", "timestamp": "2026-08-08 11:05:00", "amount": 900.0, "engine_score": 0.8667},
+  {"alert_id": "A006", "account_id": "ST003", "rule_fired": "velocity", "timestamp": "2026-08-08 11:30:00", "amount": 48000.0, "engine_score": 0.7333},
+  {"alert_id": "A007", "account_id": "ST005", "rule_fired": "velocity", "timestamp": "2026-08-08 12:10:00", "amount": 15000.0, "engine_score": 0.4},
+  {"alert_id": "A008", "account_id": "ST002", "rule_fired": "velocity", "timestamp": "2026-08-08 12:45:00", "amount": 300.0, "engine_score": 0.1333},
+  {"alert_id": "A009", "account_id": "ST010", "rule_fired": "velocity", "timestamp": "2026-08-08 13:20:00", "amount": 120000.0, "engine_score": 1.0},
+  {"alert_id": "A010", "account_id": "ST005", "rule_fired": "velocity", "timestamp": "2026-08-08 14:02:00", "amount": 22000.0, "engine_score": 0.5333},
+  {"alert_id": "A011", "account_id": "ST008", "rule_fired": "velocity", "timestamp": "2026-08-08 14:40:00", "amount": 2500.0, "engine_score": 0.2},
+  {"alert_id": "A012", "account_id": "ST004", "rule_fired": "velocity", "timestamp": "2026-08-08 15:15:00", "amount": 9500.0, "engine_score": 0.6667},
+  {"alert_id": "A013", "account_id": "ST011", "rule_fired": "velocity", "timestamp": "2026-08-08 16:00:00", "amount": 70000.0, "engine_score": 0.8},
+  {"alert_id": "A014", "account_id": "ST006", "rule_fired": "velocity", "timestamp": "2026-08-08 16:30:00", "amount": 1500.0, "engine_score": 0.0667},
+  {"alert_id": "A015", "account_id": "ST007", "rule_fired": "velocity", "timestamp": "2026-08-08 17:05:00", "amount": 800.0, "engine_score": 0.2667},
+  {"alert_id": "A016", "account_id": "ST010", "rule_fired": "velocity", "timestamp": "2026-08-08 17:45:00", "amount": 35000.0, "engine_score": 0.4667},
+  {"alert_id": "A017", "account_id": "ST001", "rule_fired": "velocity", "timestamp": "2026-08-08 18:20:00", "amount": 5000.0, "engine_score": 0.3333},
+  {"alert_id": "A018", "account_id": "ST012", "rule_fired": "velocity", "timestamp": "2026-08-08 19:00:00", "amount": 250000.0, "engine_score": 0.9333},
+  {"alert_id": "A019", "account_id": "ST004", "rule_fired": "velocity", "timestamp": "2026-08-08 19:30:00", "engine_score": 0.5333},
+  {"alert_id": "A020", "rule_fired": "velocity", "timestamp": "2026-08-08 20:00:00", "amount": 4000.0, "engine_score": 0.2}
+]
