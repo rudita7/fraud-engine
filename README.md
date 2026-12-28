@@ -94,6 +94,14 @@ To repeat the measurement: `python src/make_big_file.py`.
 - In the demo, every planted account has exactly one burst, so the ranking among them falls back to account id. Ranking with different burst counts is tested in `tests/test_topk.py`.
 - The timestamp lookup is checked with hand-written tests. A randomised comparison against a plain scan is still to be written.
 
+## What I'd improve next
+
+- **A fairer triage test.** The 18 of 18 comes from labels built with the same formula as the AI prompt, so it shows consistency, not quality. I would write a larger set where the expected labels are decided before I look at the prompt, with many more medium alerts and amounts under $10,000. Only one alert is medium today.
+- **Triage at scale.** It has only been run on 20 alerts (about 4.16 Make credits each). Batches of hundreds, Make's rate limits and real timeouts are untested.
+- **Telling a dropped alert from a triaged one.** `main.py --send` counts the plain "Accepted" reply of a dropped alert as a success, the same as a real triage result. It should read the reply and report them separately.
+- **A randomised test for the timestamp lookup.** Compare the two binary searches against a plain scan on random data, instead of only hand-written cases.
+- **Tests on every push.** A GitHub Actions workflow that runs `python -m pytest` and shows a badge here. It is not set up yet.
+
 ## Licence
 
 MIT.
