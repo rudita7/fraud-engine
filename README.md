@@ -4,6 +4,33 @@ The Fraud Engine is a Python tool that reads synthetic bank transactions, flags 
 
 **Status:** release 1 of 4 (sliding window, binary search, top-k ranking).
 
+![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![Data: synthetic only](https://img.shields.io/badge/data-synthetic%20only-lightgrey)
+
+## At a glance
+
+| Part | Tested on | Result |
+|---|---|---|
+| Engine: load, velocity rule, rank, report rows | 100,000 synthetic transactions (1,000 accounts) | median **1.8 s** over 10 runs, engine only |
+| AI triage in Make: webhook, AI risk label, Slack or Airtable | 20 synthetic alerts, run twice | 7 of 18 matched on the first run, 18 of 18 on the second (see the note below the table); 20 of 20 answered, no timeouts |
+
+The triage numbers come from a small test, not a large one. The 18 of 18 is a consistency check: after the first run I changed the AI prompt and recomputed the expected labels from the same rule, so it shows the AI follows the rule, not that the rule is good. The full story, including what broke, is in [TRIAGE.md](TRIAGE.md).
+
+## How it fits together
+
+```mermaid
+flowchart LR
+    G[generate synthetic transactions] --> W[write transactions.csv]
+    W --> L[load and validate]
+    L --> R[velocity rule: sliding window]
+    R --> K[top-k ranking]
+    K --> P[report.csv]
+    R -. "--send, optional" .-> S[send alerts with retries and timeout handling]
+    S --> M[Make webhook]
+    M --> A[AI triage: risk and reason]
+    A -->|high| SL[Slack]
+    A -->|medium or low| AT[Airtable]
+```
+
 ## The problem
 
 An account that suddenly makes many transactions in a short time is a common warning sign of fraud. This tool reads a file of transactions, flags accounts that do this, ranks the riskiest ones, and writes a report a person can read.
@@ -49,7 +76,7 @@ For each alert the run ends in one of three outcomes, and the final line shows t
 - **Failed:** the request did not go through. Connection errors are tried up to 3 times with a 10 second wait; an error status such as 404 is not retried.
 - **Unknown:** the request timed out, so it is not known whether the alert arrived. It is never retried, to avoid sending the same alert twice. The run prints its `alert_id` so it can be checked by hand.
 
-All data is synthetic.
+All data is synthetic. Test results for the triage scenario are in [TRIAGE.md](TRIAGE.md).
 
 ## Measured result
 
